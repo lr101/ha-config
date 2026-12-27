@@ -231,6 +231,59 @@ views:
               Solar today: **Garten** {{ states('sensor.energy_hub_deye_solar_today') | float(0) | round(2) }} kWh ·
               **oben** {{ states('sensor.energy_hub_ecoflow_solar_today') | float(0) | round(2) }} kWh
 
+      # --------------------------------------------------------- grid phases
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Grid phases (L1 / L2 / L3)
+            icon: mdi:transmission-tower
+          - type: horizontal-stack
+            grid_options: { columns: full }
+            cards:
+              - type: tile
+                entity: sensor.thuis1_phase_a_active_power
+                name: L1
+                icon: mdi:numeric-1-circle-outline
+                color: blue
+              - type: tile
+                entity: sensor.thuis1_phase_b_active_power
+                name: L2
+                icon: mdi:numeric-2-circle-outline
+                color: teal
+              - type: tile
+                entity: sensor.thuis1_phase_c_active_power
+                name: L3
+                icon: mdi:numeric-3-circle-outline
+                color: indigo
+          - type: custom:apexcharts-card
+            grid_options: { columns: full }
+            graph_span: 24h
+            span: { end: minute }
+            header: { show: true, title: Power per phase (24h), show_states: true, colorize_states: true }
+            now: { show: true }
+            apex_config:
+              chart: { height: 220 }
+              legend: { show: true }
+              tooltip: { shared: true }
+              grid: { borderColor: "rgba(127,127,127,0.15)" }
+            yaxis:
+              - decimals: 0
+                apex_config: { tickAmount: 5 }
+            all_series_config:
+              stroke_width: 2
+              group_by: { func: avg, duration: 5min }
+            series:
+              - entity: sensor.thuis1_phase_a_active_power
+                name: L1
+                color: "#2196f3"
+              - entity: sensor.thuis1_phase_b_active_power
+                name: L2
+                color: "#009688"
+              - entity: sensor.thuis1_phase_c_active_power
+                name: L3
+                color: "#3f51b5"
+
       # --------------------------------------------------------- solar split
       - type: grid
         column_span: 3
