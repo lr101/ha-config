@@ -147,7 +147,7 @@ views:
                 stroke_dash: 4
                 yaxis_id: soc
 
-      # ---------------------------------------------------------- battery
+      # ---------------------------------------------------------- battery & today
       - type: grid
         cards:
           - type: heading
@@ -161,6 +161,75 @@ views:
             needle: true
             severity: { red: 0, yellow: 20, green: 40 }
             grid_options: { columns: full, rows: 3 }
+          - type: heading
+            heading: Daily power summary
+            icon: mdi:calendar-today
+          - type: tile
+            entity: sensor.energy_hub_house_today
+            name: House
+            icon: mdi:home-lightning-bolt
+            color: purple
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_solar_today
+            name: Solar
+            icon: mdi:solar-power-variant
+            color: amber
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_grid_import_today
+            name: Grid in
+            icon: mdi:transmission-tower-import
+            color: blue
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_grid_export_today
+            name: Grid out
+            icon: mdi:transmission-tower-export
+            color: deep-purple
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_battery_charged_today
+            name: Battery in
+            icon: mdi:battery-arrow-up
+            color: pink
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_battery_discharged_today
+            name: Battery out
+            icon: mdi:battery-arrow-down
+            color: pink
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_self_sufficiency_today
+            name: Self-sufficient
+            icon: mdi:leaf
+            color: green
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_heat_pump_today
+            name: Heat pump
+            icon: mdi:heat-pump
+            color: deep-orange
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_grid_cost_today
+            name: Grid cost
+            icon: mdi:cash-minus
+            color: red
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.energy_hub_saved_today
+            name: Saved
+            icon: mdi:piggy-bank
+            color: green
+            grid_options: { columns: 6 }
+          - type: markdown
+            grid_options: { columns: full }
+            text_only: true
+            content: >
+              Solar today: **Garten** {{ states('sensor.energy_hub_deye_solar_today') | float(0) | round(2) }} kWh ·
+              **oben** {{ states('sensor.energy_hub_ecoflow_solar_today') | float(0) | round(2) }} kWh
 
       # --------------------------------------------------------- solar split
       - type: grid
