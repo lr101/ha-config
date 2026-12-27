@@ -1,0 +1,17 @@
+# Never commit secrets or Home Assistant runtime state
+secrets.yaml
+*secret*.yaml
+*.env
+.env
+.storage/
+.cloud/
+custom_components/
+deps/
+tts/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+.HA_VERSION
+home-assistant.log*
