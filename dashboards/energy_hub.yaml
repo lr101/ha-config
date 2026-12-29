@@ -350,13 +350,13 @@ views:
         column_span: 3
         cards:
           - type: heading
-            heading: Temperatures – EcoFlow & Deye
+            heading: Temperatures – EcoFlow, Deye & buiten
             icon: mdi:thermometer
           - type: custom:apexcharts-card
             grid_options: { columns: full }
             graph_span: 24h
             span: { end: minute }
-            header: { show: true, title: Device temperatures (24h), show_states: true, colorize_states: true }
+            header: { show: true, title: Temperatures (24h), show_states: true, colorize_states: true }
             now: { show: true }
             apex_config:
               chart: { height: 220 }
@@ -374,6 +374,9 @@ views:
               - entity: sensor.inverter_temperature
                 name: Deye inverter
                 color: "#ff9800"
+              - entity: sensor.buiten2
+                name: Buiten
+                color: "#03a9f4"
 
   # ===========================================================================
   # Money – all € values = kWh × sensor.energy_hub_grid_price (packages/energy_hub.yaml)
