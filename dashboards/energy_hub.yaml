@@ -256,6 +256,11 @@ views:
                 name: L3
                 icon: mdi:numeric-3-circle-outline
                 color: indigo
+              - type: tile
+                entity: sensor.thuis1_total_active_power
+                name: Total
+                icon: mdi:sigma
+                color: primary
           - type: custom:apexcharts-card
             grid_options: { columns: full }
             graph_span: 24h
@@ -283,6 +288,10 @@ views:
               - entity: sensor.thuis1_phase_c_active_power
                 name: L3
                 color: "#3f51b5"
+              - entity: sensor.thuis1_total_active_power
+                name: Total
+                color: "#607d8b"
+                stroke_dash: 4
 
       # --------------------------------------------------------- solar split
       - type: grid
