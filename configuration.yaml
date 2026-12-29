@@ -162,6 +162,14 @@ rest:
         unique_id: "temppi.28C529A9312103C9"
         device_class: temperature
         state_class: measurement
+      # The original "Buiten" probe (28505064271901D5) is dead. Its entity (sensor.buiten, still
+      # used on UI-managed dashboards) keeps its old unique_id but mirrors the Buiten2 probe.
+      - name: "Buiten"
+        value_template: "{{ value_json[-1].value }}"
+        unit_of_measurement: "°C"
+        unique_id: "temppi.28505064271901D5"
+        device_class: temperature
+        state_class: measurement
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/28D44D9631210379/entry"
     params:
