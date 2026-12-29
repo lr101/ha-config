@@ -49,16 +49,17 @@ auth_oidc:
 
 
 
+# temppi returns readings oldest first: fetch the last 2 minutes and use the newest one ([-1])
 rest:
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/DHT_TEMP_01/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Wohnzimmer (Fernseher)"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.DHT_TEMP_01"
         device_class: temperature
@@ -66,55 +67,27 @@ rest:
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/DHT_HUMID_01/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Humidity"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "%"
         unique_id: "temppi.DHT_HUMID_01"
         device_class: humidity
         state_class: measurement
 
-  - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/28ACA58A271901F2/entry"
-    params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
-    scan_interval: 300
-    verify_ssl: false
-    sensor:
-      - name: "Pool"
-        value_template: "{{ value_json[0].value }}"
-        unit_of_measurement: "°C"
-        unique_id: "temppi.28ACA58A271901F2"
-        device_class: temperature
-        state_class: measurement
-
-  - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/28505064271901D5/entry"
-    params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
-    scan_interval: 300
-    verify_ssl: false
-    sensor:
-      - name: "Buiten"
-        value_template: "{{ value_json[0].value }}"
-        unit_of_measurement: "°C"
-        unique_id: "temppi.28505064271901D5"
-        device_class: temperature
-        state_class: measurement
-
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/2834F25A622001BC/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Maxim Dachboden"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.2834F25A622001BC"
         device_class: temperature
@@ -122,13 +95,13 @@ rest:
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/28AE09BD622001DB/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Maxim Inverter"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.28AE09BD622001DB"
         device_class: temperature
@@ -136,13 +109,13 @@ rest:
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/285E618931210327/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Slaapkamer deur"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.285E618931210327"
         device_class: temperature
@@ -150,13 +123,13 @@ rest:
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/281C29AC3121031A/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Slaapkamer raam"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.281C29AC3121031A"
         device_class: temperature
@@ -164,13 +137,13 @@ rest:
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/284F6DA93121031A/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Kelder"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.284F6DA93121031A"
         device_class: temperature
@@ -178,13 +151,13 @@ rest:
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/28C529A9312103C9/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Buiten2"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.28C529A9312103C9"
         device_class: temperature
@@ -192,13 +165,13 @@ rest:
 
   - resource: "https://temppi.thinkpad.lr-projects.de/rest/v1/sensors/28D44D9631210379/entry"
     params:
-      date2: "{{ (now() - timedelta(seconds=20)).isoformat() }}"
-      limit: 1
+      date2: "{{ (now() - timedelta(minutes=2)).isoformat() }}"
+      limit: 100
     scan_interval: 300
     verify_ssl: false
     sensor:
       - name: "Woonkamer (Sofa)"
-        value_template: "{{ value_json[0].value }}"
+        value_template: "{{ value_json[-1].value }}"
         unit_of_measurement: "°C"
         unique_id: "temppi.28D44D9631210379"
         device_class: temperature
