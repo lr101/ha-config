@@ -57,12 +57,27 @@ views:
               transparency: 70
             entities:
               solar:
-                entity: sensor.energy_hub_solar_power
-                name: Solar
+                entity: sensor.energy_hub_deye_power
+                name: Solar Garten
+                icon: mdi:solar-panel
                 color_value: true
                 display_zero_state: true
                 secondary_info:
-                  entity: sensor.energy_hub_solar_today
+                  entity: sensor.energy_hub_deye_solar_today
+                  unit_of_measurement: kWh
+                  decimals: 2
+              auxiliary:
+                entity: sensor.energy_hub_ecoflow_pv_power
+                connect_to: battery
+                name: Solar oben
+                icon: mdi:solar-power-variant
+                color: "#ffc107"
+                color_value: true
+                display_zero: true
+                inverted_animation: true
+                show_direction: true
+                secondary_info:
+                  entity: sensor.energy_hub_ecoflow_solar_today
                   unit_of_measurement: kWh
                   decimals: 2
               grid:
@@ -78,17 +93,13 @@ views:
                   decimals: 2
               battery:
                 entity:
-                  consumption: sensor.energy_hub_battery_charge_power
-                  production: sensor.energy_hub_battery_discharge_power
+                  consumption: sensor.energy_hub_ecoflow_ac_out_power
+                  production: sensor.energy_hub_ecoflow_ac_in_power
                 state_of_charge: sensor.energy_hub_battery
                 name: EcoFlow
                 display_state: one_way_no_zero
                 color_circle: true
                 color_state_of_charge_value: true
-                secondary_info:
-                  entity: sensor.energy_hub_battery_energy
-                  unit_of_measurement: kWh
-                  decimals: 2
               home:
                 entity: sensor.energy_hub_house_power
                 name: House
@@ -98,6 +109,16 @@ views:
                   entity: sensor.energy_hub_house_today
                   unit_of_measurement: kWh
                   decimals: 2
+          - type: markdown
+            grid_options: { columns: full }
+            text_only: true
+            content: >
+              {% set pv = states('sensor.energy_hub_ecoflow_pv_power') | float(0) | round(0) | int %}
+              {% set bat = states('sensor.energy_hub_battery_power') | float(0) | round(0) | int %}
+              {% set ac = states('sensor.energy_hub_ecoflow_ac_power') | float(0) | round(0) | int %}
+              **EcoFlow:** Solar oben **{{ pv }} W** (DC → battery) ·
+              Battery **{% if bat > 0 %}+{{ bat }} W charging{% elif bat < 0 %}{{ bat }} W discharging{% else %}0 W idle{% endif %}** ·
+              AC **{% if ac > 0 %}{{ ac }} W → House{% elif ac < 0 %}{{ (0 - ac) }} W ← Garten surplus{% else %}0 W{% endif %}**
           - type: custom:apexcharts-card
             grid_options: { columns: full }
             graph_span: 24h

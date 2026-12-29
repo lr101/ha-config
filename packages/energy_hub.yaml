@@ -15,10 +15,11 @@
 # AC (e.g. Deye surplus), then ecoflow_ac is negative.
 # so  house = grid (signed) + Deye AC out + EcoFlow AC (signed).
 #
-# Zero-import control: the EcoFlow reads the Shelly via the cloud (Shelly
-# cloud -> EcoFlow cloud) and sets its AC output (max 800 W) so the grid
-# reading goes to ~0 W. It cannot go below the backup reserve and it cannot
-# absorb AC surplus from the Deye.
+# Zero-import / zero-export control: the EcoFlow reads the Shelly via the cloud
+# (Shelly cloud -> EcoFlow cloud) and adjusts its bidirectional AC inverter
+# (max 800 W out) so the grid reading goes to ~0 W — discharging to cover house
+# load (down to backup reserve) and absorbing excess AC power from the Deye
+# into the battery until full.
 #
 # Sign conventions of the energy_hub sensors:
 #   grid_power     + = importing from grid,   - = exporting
@@ -327,6 +328,24 @@ template:
         icon: mdi:battery-arrow-down
         availability: "{{ has_value('sensor.energy_hub_battery_power') }}"
         state: "{{ [0 - states('sensor.energy_hub_battery_power') | float, 0] | max }}"
+
+      - name: "Energy Hub EcoFlow AC Out Power"
+        unique_id: energy_hub_ecoflow_ac_out_power
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        icon: mdi:home-export-outline
+        availability: "{{ has_value('sensor.energy_hub_ecoflow_ac_power') }}"
+        state: "{{ [states('sensor.energy_hub_ecoflow_ac_power') | float, 0] | max }}"
+
+      - name: "Energy Hub EcoFlow AC In Power"
+        unique_id: energy_hub_ecoflow_ac_in_power
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        icon: mdi:home-import-outline
+        availability: "{{ has_value('sensor.energy_hub_ecoflow_ac_power') }}"
+        state: "{{ [0 - states('sensor.energy_hub_ecoflow_ac_power') | float, 0] | max }}"
 
       - name: "Energy Hub House Power"
         unique_id: energy_hub_house_power
